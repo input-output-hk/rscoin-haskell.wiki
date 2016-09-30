@@ -17,9 +17,9 @@ From a technical point of view, RSCoin system involves following actors:
 
 ### Bank
 
-Central Bank or CB is an entity, mainly responsible for publishing transactions (cause RSCoin is a cryptocurrency, our main deal is to send transactions). It does that in so called _HBlock_s, which are being delivered to all actors in system. _HBlock_ is simply a block in RSCoin blockchain.
+Central Bank or CB is an entity, mainly responsible for publishing transactions (cause RSCoin is a cryptocurrency, our main deal is to send transactions). It does that in so called _HBlocks_, which are being delivered to all actors in system. _HBlock_ is simply a block in RSCoin blockchain.
 
-_HBlock_ is emerged repeatedly with some timeout, time space between two sequential _HBlock_s is called a _Period_.
+_HBlock_ is emerged repeatedly with some timeout, time space between two sequential _HBlocks_ is called a _Period_.
 
 Along with publishing transactions Bank has following responsibilities:
 * Maintain and publishes a list of active (authorized) mintettes for current period
