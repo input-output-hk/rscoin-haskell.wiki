@@ -33,6 +33,7 @@ For referring to RSCoin address, both _multisig_ and _simple_, we use public com
 
 + System description
   - [[Overview]]
+  - [[Color coins]]
   - [[Transactions]]
   - [[Addresses]]
 + Deployment
