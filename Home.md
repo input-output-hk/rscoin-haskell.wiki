@@ -32,6 +32,8 @@ For referring to RSCoin address, both _multisig_ and _simple_, we use public com
 ## Wiki Contents
 
 + System description
+  - [[Overview]]
+  - [[Transactions]]
   - [[Addresses]]
 + Deployment
   - [[Deployment on EC2]]
