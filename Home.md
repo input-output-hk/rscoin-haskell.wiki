@@ -9,7 +9,7 @@ For ease of explanation we use following notations:
 
 * `abc.pub` or `abcPK` is a *public* component of `abc` key pair
    
-   Technically, under `abc.sec` we mean a file with base64-url representation of `abc`'s _public_ key component.
+   Technically, under `abc.pub` we mean a file with base64-url representation of `abc`'s _public_ key component.
 
 * `xyz.sig` is a signature of arbitrary data `xyz` with some private key (which private key -- is to be clarified in the context of usage)
   
