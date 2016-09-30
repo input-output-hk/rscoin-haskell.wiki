@@ -3,7 +3,7 @@
 RSCoin is a modern cryptocurrency, implementing the idea idea of building cryptocurrency as a centralized network.
 
 This document describes our implementation of RSCoin, based on [original work] (https://eprint.iacr.org/2015/502.pdf) by George Danezis and Sarah Meiklejohn, with adding two more features:
-* [[Colored coins]]
+* [[Color coins]]
 * [[MS addresses|Addresses]]
 
 ## Actors
