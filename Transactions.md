@@ -3,6 +3,7 @@ Transactions are proposed by Users. User has control over an arbitrary amount of
 ### General workflow
 
 Being formed, transaction has to go through following workflow to apply it:
+
 1. User sends transaction to Mintettes
 2. Mintettes agree User has enough money on mentioned accounts
 3. Mintettes save transactions locally
