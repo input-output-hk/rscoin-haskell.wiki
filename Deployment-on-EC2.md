@@ -8,14 +8,14 @@
 
    As a result you should have credentials downloaded in the form
    of:
-```
+   ```
    "user",AKIAJHFQYM3LHVKFX5UA,SAl8+uUWyQq6sZoq++dZ2rwvD93MOfC15hYRY0Yc
-```
+   ```
 3. Add needed permissions for the user. Click on user, then select
    the second tab "Permissions", blue button "create user policy"
    (inline policy). Select custom policy, create any name and
    insert this code describing permissions:
-```
+   ```
    {
     "Version": "2012-10-17",
     "Statement": [
@@ -41,7 +41,7 @@
       }
     ]
    }
-```
+   ```
 4. You should select a machine to run the deployment from. The only
    requirement is it should be running nixos operating system because
    machine you're running should have `nixops` program installed. The
@@ -62,19 +62,19 @@
    to use as a main computer for deployment.
 
    ~/.ec2-keys file should contain the only line in this form:
-```
+   ```
    CCCCCZAAAAOYQWSBBBB +2exOhEi4xwwwwwWbqm7sJb+gLggggg8JISaXl69 username
-```
+   ```
    You can dump them using the following command:
-
-```
+   
+   ```
    echo "CCCCCZAAAAOYQWSBBBB +2exOhEi4xwwwwwWbqm7sJb+gLggggg8JISaXl69 username" > ~/.ec2-keys
-```
+   ```
 6. When having a nixops executable installed, clone the repo:
-```
+   ```
    nix-env -iA nixos.git
    git clone https://github.com/input-output-hk/rscoin-nixops.git
-```
+   ```
    Enter the folder rscoin-nixops, cloned.
 7. Create a security group in EC2 control panel -- think out any name
    for it and add inbound policy "all traffic" from "anywhere". The
@@ -82,11 +82,11 @@
 8. Create three elastic ips in ec2 control panel
    (http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/elastic-ip-addresses-eip.html)
    and replace the following lines in the config:
-```
+   ```
    bankIp     = "52.59.88.186";  # Elastic
    notaryIp   = "52.58.179.137"; # Elastic
    explorerIp = "52.59.93.58";   # Elastic
-```
+   ```
    You can use nano to edit files.
 9. Change "region" line (the second one) in nixops.nix to represent
    your region (you can view the right name in the first subdomain of
@@ -96,33 +96,33 @@
 11. Change "securityGroup" to the name of group you've created.
 12. Clone the nixpkgs repository into the folder on the same level as
     `rscoin-nixops` is :
-```
+    ```
      cd .. && git clone https://github.com/NixOS/nixpkgs.git
-```
+    ```
      then enter it and checkout the needed commit:
-```
+    ```
      cd nixpkgs && git checkout 6b20d5b75efb3e4c95f7dabbfe0e607c1205f9be
-```
+    ```
 13. Ensure that you have a limit to create t2.micro instances that's
     bigger than 6. The default bank's type is t2.medium so you might
     want have a bigger limit on this as well. Or change the line in
     bank section replacing "medium" with "micro". But bank works bad
     with micro.
-```
+    ```
     deployment.ec2.instanceType = "t2.medium"; # change this
-```
+    ```
     http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html
 14. The last lines of `nixops.nix` define which entities will be
     deployed (current deployment includes all three main
     (bank/notary/BE) and three mintettes. Looks like this:
-```
+    ```
     rs-bank = bank;
     rs-notary = notary;
     rs-mintette1 = mintette;
     rs-mintette2 = mintette;
     rs-mintette3 = mintette;
     block-explorer = block-explorer;
-```
+    ```
     If party doesn't need to deploy some type of entity, just remove
     the needed line. Also please don't rename variable names (left
     hand side of '='), they're used in script.
