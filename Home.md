@@ -3,11 +3,11 @@
 For ease of explanation we use following notations:
 
 ### Ed25519 keys & signatures
-* `abc` or `abcSK` is a *secret* component of `abc` key pair
+* `abc` or `abcSK` is a *secret* component of _abc_ key pair
    
    Technically, under `abc` we mean a file with binary representation of _abc_ keypair's _secret_ key component.
 
-* `abc.pub` or `abcPK` is a *public* component of `abc` key pair
+* `abc.pub` or `abcPK` is a *public* component of _abc_ key pair
    
    Technically, under `abc.pub` we mean a file with base64-url representation of _abc_ keypair's _public_ key component.
 
